@@ -15,9 +15,13 @@ export default function CommercePage() {
 
   const categories = [
     { id: 'all', name: 'Tous les produits' },
+    { id: 'papeterie', name: 'Papeterie' },
+    { id: 'informatique', name: 'Informatique' },
+    { id: 'textile', name: 'Textiles' },
     { id: 'agroalimentaire', name: 'Agroalimentaire' },
-    { id: 'commerce', name: 'Commerce Général' },
-    { id: 'elevage', name: 'Élevage & Aquaculture' }
+    { id: 'elevage', name: 'Élevage' },
+    { id: 'mobilier', name: 'Mobilier' },
+    { id: 'electromenager', name: 'Électroménager' }
   ];
 
   const filteredProducts = products.filter((product) => {
@@ -39,9 +43,20 @@ export default function CommercePage() {
             <h1 className="text-5xl font-bold mb-4">
               Commerce & E-commerce
             </h1>
-            <p className="text-xl text-blue-100">
-              Découvrez notre large gamme de produits de qualité disponibles à la commande
+            <p className="text-xl text-blue-100 mb-4">
+              Papeterie, informatique, textiles, mobilier et produits personnalisés
             </p>
+            <div className="flex flex-wrap gap-3">
+              <div className="bg-white/10 backdrop-blur-sm rounded-lg px-4 py-2 text-sm">
+                Imprimerie interne
+              </div>
+              <div className="bg-white/10 backdrop-blur-sm rounded-lg px-4 py-2 text-sm">
+                Personnalisation disponible
+              </div>
+              <div className="bg-white/10 backdrop-blur-sm rounded-lg px-4 py-2 text-sm">
+                Livraison garantie
+              </div>
+            </div>
           </motion.div>
         </div>
       </section>
@@ -103,6 +118,67 @@ export default function CommercePage() {
         </div>
       </section>
 
+      <section className="py-20 bg-white">
+        <div className="container mx-auto px-4 lg:px-8">
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            className="text-center mb-16"
+          >
+            <h2 className="text-4xl font-bold text-gray-900 mb-4">
+              Services de Personnalisation
+            </h2>
+            <p className="text-xl text-gray-600 max-w-2xl mx-auto">
+              Grâce à notre imprimerie interne, nous personnalisons vos supports de communication
+            </p>
+          </motion.div>
+
+          <div className="grid md:grid-cols-3 gap-8">
+            {[
+              {
+                title: "Enveloppes à en-tête",
+                description: "Enveloppes personnalisées avec votre logo et coordonnées",
+                features: ["Logo en couleur", "Coordonnées complètes", "Qualité premium"]
+              },
+              {
+                title: "Chemises dossiers",
+                description: "Chemises avec votre charte graphique complète",
+                features: ["Design sur mesure", "Logo et couleurs", "Finitions professionnelles"]
+              },
+              {
+                title: "Supports variés",
+                description: "Flyers, catalogues, cartes de visite et plus",
+                features: ["Impression haute qualité", "Formats variés", "Délais rapides"]
+              }
+            ].map((service, index) => (
+              <motion.div
+                key={index}
+                initial={{ opacity: 0, y: 30 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ delay: index * 0.1 }}
+              >
+                <Card className="h-full hover:shadow-lg transition-shadow">
+                  <CardContent className="p-6">
+                    <h3 className="text-xl font-bold text-gray-900 mb-3">{service.title}</h3>
+                    <p className="text-gray-600 mb-4">{service.description}</p>
+                    <ul className="space-y-2">
+                      {service.features.map((feature, i) => (
+                        <li key={i} className="flex items-center text-sm text-gray-700">
+                          <span className="w-1.5 h-1.5 bg-blue-600 rounded-full mr-2"></span>
+                          {feature}
+                        </li>
+                      ))}
+                    </ul>
+                  </CardContent>
+                </Card>
+              </motion.div>
+            ))}
+          </div>
+        </div>
+      </section>
+
       <section className="py-20 bg-gradient-to-br from-blue-600 to-blue-800 text-white">
         <div className="container mx-auto px-4 lg:px-8 text-center">
           <motion.div
@@ -111,10 +187,10 @@ export default function CommercePage() {
             viewport={{ once: true }}
           >
             <h2 className="text-4xl font-bold mb-4">
-              Besoin d'un produit personnalisé ?
+              Besoin d'une commande personnalisée ?
             </h2>
             <p className="text-xl text-blue-100 mb-8 max-w-2xl mx-auto">
-              Nous proposons également des services de personnalisation pour vos commandes en gros. Contactez-nous pour plus d'informations.
+              Uploadez votre logo et vos instructions pour des produits sur mesure. Nous nous occupons de tout !
             </p>
             <Button size="lg" className="bg-white text-blue-900 hover:bg-blue-50">
               Demander un devis personnalisé

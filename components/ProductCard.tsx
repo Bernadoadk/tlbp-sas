@@ -16,6 +16,7 @@ interface ProductCardProps {
   description: string;
   inStock: boolean;
   category?: string;
+  customizable?: boolean;
 }
 
 export default function ProductCard({
@@ -25,7 +26,8 @@ export default function ProductCard({
   image,
   description,
   inStock,
-  category
+  category,
+  customizable
 }: ProductCardProps) {
   const addItem = useCartStore((state) => state.addItem);
 
@@ -48,11 +50,18 @@ export default function ProductCard({
             fill
             className="object-cover hover:scale-110 transition-transform duration-500"
           />
-          {category && (
-            <Badge className="absolute top-2 right-2 bg-blue-600">
-              {category}
-            </Badge>
-          )}
+          <div className="absolute top-2 right-2 flex flex-col gap-2">
+            {customizable && (
+              <Badge className="bg-amber-500 hover:bg-amber-600">
+                Personnalisable
+              </Badge>
+            )}
+            {category && (
+              <Badge className="bg-blue-600">
+                {category}
+              </Badge>
+            )}
+          </div>
         </div>
         <CardContent className="p-4">
           <h3 className="font-semibold text-lg mb-2 line-clamp-1">{name}</h3>
