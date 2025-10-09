@@ -1,7 +1,6 @@
 'use client';
 
-import { MessageCircle } from 'lucide-react';
-import { Button } from '@/components/ui/button';
+import { FaWhatsapp } from 'react-icons/fa';
 import { motion } from 'framer-motion';
 
 export default function WhatsAppButton() {
@@ -17,13 +16,13 @@ export default function WhatsAppButton() {
         target="_blank"
         rel="noopener noreferrer"
       >
-        <Button
-          size="lg"
-          className="rounded-full w-14 h-14 bg-green-500 hover:bg-green-600 shadow-lg hover:shadow-xl transition-all"
+        <button
+          className="inline-flex items-center justify-center rounded-full w-14 h-14 bg-green-500 hover:bg-green-600 shadow-lg hover:shadow-xl transition-all"
         >
-          <MessageCircle className="h-6 w-6" />
-        </Button>
+          <FaWhatsapp className="h-7 w-7 text-white" />
+        </button>
       </a>
     </motion.div>
   );
 }
+

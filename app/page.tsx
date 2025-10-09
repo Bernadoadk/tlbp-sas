@@ -243,7 +243,7 @@ export default function Home() {
             </p>
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
               <Link href="/contact">
-                <Button size="lg" className="bg-white text-blue-900 hover:bg-blue-50">
+                <Button size="lg" className="bg-white text-blue-900 hover:bg-blue-600 hover:text-white transition-all duration-300">
                   Demander un devis gratuit
                   <ArrowRight className="ml-2 h-5 w-5" />
                 </Button>
@@ -251,8 +251,7 @@ export default function Home() {
               <Link href="/services">
                 <Button
                   size="lg"
-                  variant="outline"
-                  className="border-2 border-white text-white hover:bg-white/10"
+                  className="bg-white text-blue-900 hover:bg-blue-600 hover:text-white transition-all duration-300"
                 >
                   Découvrir nos services
                 </Button>
